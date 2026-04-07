@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 الصفحة الثانية 💖</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            text-align: center;
+            background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #typedText {
+            font-size: 8vw;
+            line-height: 1.2;
+        }
+        
+        #counters {
+            margin-top: 20px;
+            font-size: 5vw;
+            line-height: 1.8;
+        }
+        
+        #birthdaySurprise {
+            display: none;
+            font-size: 6vw;
+            margin-top: 20px;
+        }
+        
+        #celebrationContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: pink;
+            transform: rotate(45deg);
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: pink;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            opacity: 0.7;
+        }
+        
+        #muteBtn {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            font-size: 2rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="celebrationContainer"></div>
+    <div id="typedText"></div>
+    <div id="counters"></div>
+    <div id="birthdaySurprise">🎂 كل سنة وانتي طيبة يا أجمل بنت 💖</div>
+
+    <audio id="bgMusic" loop>
+        <source src="videoplayback.m4a" type="audio/mp4">
+    </audio>
+    <button id="muteBtn">🔊</button>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.play().catch(() => {});
+
+        const muteBtn = document.getElementById('muteBtn');
+        muteBtn.onclick = () => {
+            bgMusic.muted = !bgMusic.muted;
+            muteBtn.textContent = bgMusic.muted ? "🔇" : "🔊";
+        };
+
+        // كتابة تدريجية
+        function typeMessage(text) {
+            let i = 0;
+            const el = document.getElementById("typedText");
+            const typing = setInterval(() => {
+                el.innerHTML += text[i] === '\n' ? '<br>' : text[i];
+                i++;
+                if (i >= text.length) clearInterval(typing);
+            }, 70);
+        }
+        typeMessage("💖 كل سنة وانتي طيبة يا لولا 💖\nانتي أحلى حاجة حصلتلي ❤️");
+
+        // عدادات
+        function updateCounters() {
+            const now = new Date();
+            const knowDate = new Date("2025-10-12");
+            const loveDate = new Date("2025-11-10");
+            const birthDate = new Date("2006-04-06");
+
+            function diff(d) {
+                let t = now - d;
+                let days = Math.floor(t / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((t / (1000 * 60 * 60)) % 24);
+                return `${days} يوم و ${hours} ساعة`;
+            }
+            let age = now.getFullYear() - birthDate.getFullYear();
+            let m = now.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) age--;
+            document.getElementById("counters").innerHTML = `❤️ من يوم ما عرفتك: ${diff(knowDate)} <br>💍 من يوم ما بقينا لبعض: ${diff(loveDate)} <br>🎂 عمر أجمل بنت: ${age} سنة`;
+        }
+        setInterval(updateCounters, 1000);
+        updateCounters();
+
+        // عيد ميلاد
+        function checkBirthday() {
+            const now = new Date();
+            if (now.getDate() === 6 && now.getMonth() === 3) document.getElementById("birthdaySurprise").style.display = "block";
+        }
+        checkBirthday();
+
+        // القلوب والفقاعات
+        const container = document.getElementById('celebrationContainer');
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.style.left = Math.random() * window.innerWidth + 'px';
+            h.style.width = h.style.height = (15 + Math.random() * 25) + 'px';
+            container.appendChild(h);
+            let top = window.innerHeight;
+            const anim = setInterval(() => {
+                top -= 8 + Math.random() * 6;
+                h.style.top = top + 'px';
+                if (top < -30) {
+                    clearInterval(anim);
+                    h.remove();
+                }
+            }, 10);
+        }
+
+        function createBubble() {
+            const b = document.createElement('div');
+            const size = 5 + Math.random() * 15;
+            b.className = 'bubble';
+            b.style.width = b.style.height = size + 'px';
+            b.style.left = Math.random() * window.innerWidth + 'px';
+            b.style.top = window.innerHeight + 'px';
+            container.appendChild(b);
+            let top = window.innerHeight;
+            const anim = setInterval(() => {
+                top -= 4 + Math.random() * 4;
+                b.style.top = top + 'px';
+                if (top < -30) {
+                    clearInterval(anim);
+                    b.remove();
+                }
+            }, 10);
+        }
+        setInterval(createHeart, 200);
+        setInterval(createBubble, 250);
+
+        // اهتزاز
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+
+        // فتح الصفحة الثالثة بعد 30 ثانية
+        setTimeout(() => {
+            window.location.href = "page3.html";
+        }, 30000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 مفاجأة 💖</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            text-align: center;
+            background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            background: #ff69b4;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+        }
+        
+        button:active {
+            transform: scale(0.9);
+        }
+        
+        #errorMsg {
+            color: yellow;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>ممنوع الدخول غير لي لولا ❤️</h1>
+    <input type="password" id="passwordInput" placeholder="الباسورد هنا">
+    <button id="enterBtn">دخول</button>
+    <p style="opacity:0.7;">Hint: كلمة بنقولها لبعض 😉</p>
+    <p id="errorMsg"></p>
+
+    <script>
+        const passwordInput = document.getElementById('passwordInput');
+        const enterBtn = document.getElementById('enterBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        enterBtn.onclick = () => {
+            if (passwordInput.value === "بحبك") {
+                // تخزين حالة نجاح الباسورد قبل فتح الصفحة 2
+                localStorage.setItem('musicPlaying', 'true');
+                window.location.href = "page2.html";
+            } else {
+                errorMsg.textContent = "غلط 😅";
+                passwordInput.value = "";
+            }
+        };
+
+        passwordInput.addEventListener("keypress", e => {
+            if (e.key === "Enter") enterBtn.click();
+        });
+    </script>
+</body>
+
+</html>
